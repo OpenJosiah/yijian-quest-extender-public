@@ -1,0 +1,23 @@
+cmake_minimum_required(VERSION 3.20)
+project(QuestEvents LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+if(MSVC)
+  add_compile_options(/utf-8 /W4)
+else()
+  add_compile_options(-Wall -Wextra -Wpedantic)
+endif()
+
+add_library(model INTERFACE)
+target_include_directories(model INTERFACE include)
+add_executable(quest_demo demo.cpp)
+target_link_libraries(quest_demo PRIVATE model)
+
+include(CTest)
+if(BUILD_TESTING)
+  add_executable(quest_events tests/QuestStateEventModelTests.cpp)
+  target_link_libraries(quest_events PRIVATE model)
+  add_test(NAME quest_events COMMAND quest_events)
+endif()
